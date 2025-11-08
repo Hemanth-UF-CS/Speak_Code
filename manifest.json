@@ -1,8 +1,9 @@
 {
     "manifest_version": 3,
-    "name": "Code Speakeasy",
-    "version": "1.7",
-    "description": "Transforms spoken code snippets into correctly formatted code using AI and inserts it into the active coding area.",
+    "name": "Code Dictation Pro",
+    "version": "3.1",
+    "description": "Professional voice-to-code dictation with real-time streaming. Works with all major code editors.",
+    
     "action": {
         "default_popup": "popup.html",
         "default_icon": {
@@ -11,27 +12,37 @@
             "128": "icon128.png"
         }
     },
+    
     "icons": {
         "16": "icon16.png",
         "48": "icon48.png",
         "128": "icon128.png"
     },
+    
     "permissions": [
         "activeTab",
-        "scripting"
+        "scripting",
+        "storage",
+        "tabs"
     ],
-    "host_permissions": [
-        "https://generativelanguage.googleapis.com/*"
-    ],
+    
     "background": {
         "service_worker": "background.js"
     },
+    
     "content_scripts": [
         {
             "matches": ["<all_urls>"],
-            "js": ["content.js"]
+            "js": ["content.js"],
+            "run_at": "document_idle",
+            "all_frames": false
         }
     ],
+    
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    
     "content_security_policy": {
         "extension_pages": "script-src 'self'; object-src 'self';"
     }

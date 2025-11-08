@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Speakeasy - Settings</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #333;
+            margin-top: 0;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 8px;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-box p {
+            margin: 8px 0;
+            color: #0d47a1;
+            line-height: 1.6;
+        }
+        
+        .info-box a {
+            color: #1976d2;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .info-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .steps {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+        
+        .steps li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Code Speakeasy Settings</h1>
+        <p class="subtitle">Configure your AI API key for code processing</p>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Never share your API key with anyone or commit it to version control!
+        </div>
+
+        <div class="section">
+            <h2>🔑 Google Gemini API Key (Free)</h2>
+            
+            <div class="info-box">
+                <p><strong>How to get a FREE API key:</strong></p>
+                <ol class="steps">
+                    <li>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></li>
+                    <li>Sign in with your Google account</li>
+                    <li>Click "Create API Key"</li>
+                    <li>Copy the generated key</li>
+                    <li>Paste it below and click Save</li>
+                </ol>
+                <p><strong>Free tier includes:</strong> 15 requests per minute, 1500 requests per day - more than enough for coding!</p>
+            </div>
+
+            <label for="apiKey">Your Gemini API Key:</label>
+            <input 
+                type="password" 
+                id="apiKey" 
+                placeholder="Enter your Gemini API key here"
+                autocomplete="off"
+            />
+            
+            <button id="saveButton" style="margin-top: 15px;">💾 Save API Key</button>
+            <button id="testButton" style="margin-top: 15px; margin-left: 10px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                🧪 Test API Key
+            </button>
+            
+            <div id="successMessage" class="success-message">
+                ✅ Settings saved successfully!
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📖 How to Use Code Speakeasy</h2>
+            <ol class="steps">
+                <li>Click the extension icon in your browser toolbar</li>
+                <li>Select your programming language from the dropdown</li>
+                <li>Click "Start Speaking" and dictate your code naturally</li>
+                <li>Click "Stop Speaking" when done</li>
+                <li>Click "Process & Insert Code" to format and insert it</li>
+                <li>Make sure your cursor is in a text field or code editor!</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>💡 Tips for Best Results</h2>
+            <ul class="steps">
+                <li>Speak clearly and at a moderate pace</li>
+                <li>Say punctuation: "semicolon", "equals", "dot", "open parenthesis", etc.</li>
+                <li>Example: "int x equals 5 semicolon" → <code>int x = 5;</code></li>
+                <li>For classes: "new array list of string" → <code>new ArrayList&lt;String&gt;()</code></li>
+                <li>The AI will fix capitalization and add missing syntax automatically!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

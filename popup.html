@@ -3,137 +3,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Speakeasy</title>
+    <title>Code Dictation</title>
     <style>
-        /* Base styles */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #1a202c; /* bg-gray-900 */
-            color: #e2e8f0; /* text-gray-200 */
-            width: 380px; /* fixed width for popup */
-            padding: 1rem; /* p-4 */
-            display: flex; /* flex */
-            flex-direction: column; /* flex-col */
-            gap: 1rem; /* gap-4 */
-            border-radius: 0.5rem; /* rounded-lg */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-md */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .container {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+        body {
+            width: 300px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #3e3e42;
         }
         h1 {
-            font-size: 1.25rem; /* text-xl */
-            font-weight: 700; /* font-bold */
-            text-align: center; /* text-center */
-            margin-bottom: 0.5rem; /* mb-2 */
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
-        p.text-sm {
-            font-size: 0.875rem; /* text-sm */
-            line-height: 1.25rem; /* leading-tight */
-            text-align: center; /* text-center */
-            color: #9ca3af; /* text-gray-400 */
-            margin-bottom: 1rem; /* mb-4 */
+        .subtitle {
+            font-size: 11px;
+            color: #888;
         }
-        textarea, input[type="text"] {
-            background-color: #2d3748; /* bg-gray-700 */
-            border: 1px solid #4a5568; /* border-gray-600 */
-            border-radius: 0.375rem; /* rounded-md */
-            padding: 0.75rem; /* p-3 */
-            color: #e2e8f0; /* text-gray-200 */
-            outline: none;
-            resize: vertical;
-            min-height: 80px;
-            width: 100%; /* w-full */
+        .lang-picker {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        textarea:focus, input[type="text"]:focus {
-            border-color: #63b3ed; /* border-blue-400 */
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5); /* ring-2 ring-blue-500/50 */
-        }
-        button {
-            background-color: #4299e1; /* bg-blue-500 */
-            color: white; /* text-white */
-            padding: 0.75rem 1.25rem; /* py-3 px-5 */
-            border: none;
-            border-radius: 0.375rem; /* rounded-md */
-            cursor: pointer;
-            transition: background-color 0.2s ease-in-out;
-            font-weight: 600; /* font-semibold */
-            width: 100%; /* w-full */
-        }
-        button:hover {
-            background-color: #3182ce; /* bg-blue-600 */
-        }
-        button:disabled {
-            background-color: #4a5568; /* bg-gray-600 */
-            cursor: not-allowed;
-        }
-        .message-box {
-            background-color: #2d3748; /* bg-gray-700 */
-            border: 1px solid #4a5568; /* border-gray-600 */
-            border-radius: 0.375rem; /* rounded-md */
-            padding: 0.75rem; /* p-3 */
-            color: #e2e8f0; /* text-gray-200 */
-            font-size: 0.875rem; /* text-sm */
-            word-wrap: break-word;
-        }
-        .message-box.hidden {
+        .lang-picker.hidden {
             display: none;
         }
-        .message-box[style*="background-color: rgb(197, 48, 48)"] { /* For error messages */
-            background-color: #c53030; /* bg-red-700 */
-            border-color: #9b2c2c; /* border-red-800 */
+        label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #ccc;
+            margin-bottom: 6px;
+            display: block;
         }
-        .loading-spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #3498db;
+        select {
+            width: 100%;
+            padding: 10px;
+            background: #2d2d30;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            color: #d4d4d4;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #007acc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0e639c;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        button:active {
+            background: #005a9e;
+        }
+        button:disabled {
+            background: #333;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .status {
+            display: none;
+            padding: 12px;
+            background: #2d2d30;
+            border-radius: 4px;
+            border-left: 3px solid #4ec9b0;
+        }
+        .status.active {
+            display: block;
+        }
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-            display: none; /* Hidden by default */
-            margin: 0 auto;
+            background: #4ec9b0;
+            animation: pulse 1.5s ease-in-out infinite;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
-        .record-button {
-            background-color: #ef4444; /* bg-red-500 */
+        .status-text {
+            font-size: 13px;
+            font-weight: 500;
         }
-        .record-button:hover {
-            background-color: #dc2626; /* bg-red-600 */
+        .stop-btn {
+            padding: 4px 10px;
+            background: #c72e0d;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+            border: none;
+            color: white;
         }
-        .record-button.listening {
-            background-color: #34d399; /* bg-green-400 */
+        .stop-btn:hover {
+            background: #e03e1d;
         }
-        .record-button.listening:hover {
-            background-color: #10b981; /* bg-green-500 */
+        .transcript {
+            margin-top: 8px;
+            padding: 8px;
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #9cdcfe;
+            max-height: 80px;
+            overflow-y: auto;
+            min-height: 40px;
+        }
+        .transcript.empty {
+            color: #666;
+            font-style: italic;
+        }
+        .info {
+            margin-top: 8px;
+            padding: 8px;
+            background: #2d2d30;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #888;
+            line-height: 1.4;
+        }
+        .error {
+            display: none;
+            padding: 10px;
+            background: #5a1d1d;
+            border: 1px solid #f48771;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.4;
+        }
+        .error.active {
+            display: block;
+        }
+        .debug {
+            margin-top: 8px;
+            padding: 6px;
+            background: #1a1a1a;
+            border-radius: 3px;
+            font-size: 10px;
+            color: #666;
+            font-family: monospace;
+            max-height: 60px;
+            overflow-y: auto;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Code Speakeasy</h1>
-        <p class="text-sm">
-            Speak your code and it will be inserted into the active text area on the page!
-        </p>
-
-        <button id="recordButton" class="record-button">Start Speaking</button>
-
-        <textarea
-            id="spokenCodeInput"
-            placeholder="Spoken code will appear here..."
-            rows="4"
-            readonly
-        ></textarea>
-
-        <button id="processButton">Process & Insert Code</button>
-        <div id="loadingSpinner" class="loading-spinner"></div>
-
-        <div id="messageBox" class="message-box hidden"></div>
+    <div class="header">
+        <h1>🎤 Code Dictation</h1>
+        <div class="subtitle">Voice-to-code streaming</div>
     </div>
+
+    <div class="lang-picker" id="langPicker">
+        <div>
+            <label for="languageSelect">Programming Language:</label>
+            <select id="languageSelect">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="csharp">C#</option>
+                <option value="typescript">TypeScript</option>
+                <option value="go">Go</option>
+                <option value="rust">Rust</option>
+                <option value="php">PHP</option>
+                <option value="ruby">Ruby</option>
+                <option value="swift">Swift</option>
+                <option value="kotlin">Kotlin</option>
+                <option value="sql">SQL</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+            </select>
+        </div>
+        <button id="startBtn">🎙️ Start Dictation</button>
+        <div class="info">
+            💡 Click in your code editor first, then start dictating. Say "stop dictation" or click Stop when done.
+        </div>
+    </div>
+
+    <div class="status" id="status">
+        <div class="status-header">
+            <div class="status-left">
+                <div class="status-dot"></div>
+                <span class="status-text" id="statusText">Listening...</span>
+            </div>
+            <button class="stop-btn" id="stopBtn">Stop</button>
+        </div>
+        <div class="transcript empty" id="transcript">Speak to see text here...</div>
+        <div class="debug" id="debug"></div>
+    </div>
+
+    <div class="error" id="error"></div>
 
     <script src="popup.js"></script>
 </body>
