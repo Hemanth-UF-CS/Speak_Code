@@ -29,6 +29,12 @@ const SYMBOLS = {
     'underscore': '_', 'space': ' '
 };
 
+// Put longer alternatives first so "fat arrow" is consumed as one phrase.
+const spokenSymbols = Object.keys(SYMBOLS).sort((a, b) => b.length - a.length).join('|');
+const SYMBOL_PATTERN = new RegExp(`\\b(?:${spokenSymbols})\\b`, 'gi');
+const TIGHT_LEFT = new Set(['(', '[', ')', ']', ',', ';', ':', '.', '_']);
+const TIGHT_RIGHT = new Set(['(', '[', '.', '_']);
+
 // Editing commands
 const COMMANDS = {
     'new line': '\n',
@@ -73,25 +79,32 @@ function processAndInsert(rawText) {
     // Check for commands
     const lower = rawText.toLowerCase().trim();
     
-    if (COMMANDS[lower]) {
+    if (Object.hasOwn(COMMANDS, lower)) {
         if (lower === 'stop dictation') {
             return { success: true, message: 'Stop command' };
         }
         return insertText(COMMANDS[lower]);
     }
     
-    // Process text for symbols
-    let processed = rawText;
-    
-    // Replace spoken symbols
-    Object.keys(SYMBOLS).forEach(spoken => {
-        const regex = new RegExp(`\\b${spoken}\\b`, 'gi');
-        processed = processed.replace(regex, SYMBOLS[spoken]);
-    });
-    
-    // Clean up extra spaces
+    // Replace phrases in one pass and adjust only spacing next to a
+    // recognized symbol, leaving unrelated transcript text alone.
+    const normalized = rawText.replace(/\s+/g, ' ').trim();
+    let processed = '';
+    let lastEnd = 0;
+    let previousSymbol;
+    for (const match of normalized.matchAll(SYMBOL_PATTERN)) {
+        const symbol = SYMBOLS[match[0].toLowerCase()];
+        let words = normalized.slice(lastEnd, match.index);
+        if (TIGHT_RIGHT.has(previousSymbol)) words = words.trimStart();
+        if (TIGHT_LEFT.has(symbol)) words = words.trimEnd();
+        processed += words + symbol;
+        previousSymbol = symbol;
+        lastEnd = match.index + match[0].length;
+    }
+    const tail = normalized.slice(lastEnd);
+    processed += TIGHT_RIGHT.has(previousSymbol) ? tail.trimStart() : tail;
     processed = processed.replace(/\s+/g, ' ').trim();
-    
+
     // Add space at end if not punctuation
     if (processed && !processed.match(/[;,.:(){}\[\]'"]/)) {
         processed += ' ';
